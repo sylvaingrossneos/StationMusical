@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>StationMusical — MIDI Lab</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#10151f;color:#eef2f8;--panel:#1b2433;--line:#364359;--accent:#8be0b3}
+*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:16px;display:grid;gap:14px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:1.55rem;margin:0}h2{font-size:1rem;margin:0 0 12px}p{margin:6px 0;line-height:1.45}small,.muted{color:#b4c0d0}section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}button,input,select{font:inherit;min-height:44px;border:1px solid #53627a;border-radius:8px;background:#111a29;color:inherit;padding:9px;min-width:0}button{background:#244b78;font-weight:650;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}button.secondary{background:#273449}button.stop{background:#852f3c}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8be0b3;outline-offset:2px}label{display:grid;gap:5px;font-size:.88rem;color:#c5cfdd}select,input{width:100%}input[type=checkbox]{width:20px;min-height:20px;accent-color:#8be0b3}label.check{display:flex;align-items:center;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.full{width:100%;margin-top:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.actions button{flex:1}.status{border-left:3px solid #8094af;padding:8px 10px;margin-top:10px;background:#111a29;overflow-wrap:anywhere}.status.ok{border-color:var(--accent)}.status.err{border-color:#ff8b8b}.tag{border:1px solid #53627a;border-radius:20px;padding:5px 9px;font-size:.75rem;white-space:nowrap}#ports{font: .85rem system-ui;white-space:pre-wrap;overflow-wrap:anywhere}#log{height:245px;overflow:auto;background:#0b111c;border-radius:8px;padding:10px;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;color:#cbd5e1}.rx{color:#8be0b3}.tx{color:#a7cdff}.errline{color:#ffa5a5}.commands{display:grid;gap:12px}.command{border:1px solid var(--line);border-radius:10px;padding:12px}.command h3{margin:0 0 10px;font-size:.95rem}footer{font-size:.8rem;color:#b4c0d0;padding-bottom:10px}@media(min-width:700px){.commands{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:350px){.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><div><h1>StationMusical</h1><small>MIDI Lab · Stonocat</small></div><span class="tag">V0.1.0</span></header>
+<section>
+<h2>1 · Connexion</h2>
+<button id="connect" class="full" style="margin-top:0">Détecter / autoriser le MIDI</button>
+<div id="status" class="status" role="status">Branche ton instrument en USB, puis appuie sur Détecter.</div>
+<p class="muted"><small>Android : Chrome + câble USB de données + adaptateur OTG si nécessaire. Cette page ne demande pas d’accès SysEx.</small></p>
+<div id="ports" class="muted">Aucun port détecté pour le moment.</div>
+<div class="grid" style="margin-top:12px"><label>Entrée à écouter<select id="input"><option value="">Toutes les entrées</option></select></label><label>Sortie cible<select id="output"><option value="">Choisir une sortie</option></select></label></div>
+</section>
+<section>
+<h2>2 · Émission manuelle</h2>
+<label>Canal MIDI<select id="channel"></select></label>
+<div class="commands" style="margin-top:12px">
+<div class="command"><h3>Control Change</h3><div class="grid"><label>CC (0–127)<input id="cc" type="number" inputmode="numeric" min="0" max="127" step="1" value="20"></label><label>Valeur (0–127)<input id="ccval" type="number" inputmode="numeric" min="0" max="127" step="1" value="127"></label></div><button id="sendcc" class="full send" disabled>Envoyer CC</button><small>CC 20 est un exemple : configurer un ASSIGN correspondant sur la RC-600.</small></div>
+<div class="command"><h3>Program Change</h3><label>Programme brut (0–127)<input id="pc" type="number" inputmode="numeric" min="0" max="127" step="1" value="0"></label><button id="sendpc" class="full send" disabled>Envoyer PC</button><small>Le numéro affiché sur l’instrument peut être décalé de 1. Le Yamaha peut nécessiter Bank Select.</small></div>
+<div class="command"><h3>Test note</h3><div class="grid"><label>Note (60 = Do)<input id="note" type="number" inputmode="numeric" min="0" max="127" step="1" value="60"></label><label>Vélocité<input id="velocity" type="number" inputmode="numeric" min="1" max="127" step="1" value="80"></label></div><button id="sendnote" class="full send" disabled>Jouer 400 ms</button><small>Pour le Yamaha. Commencer à faible volume.</small></div>
+</div>
+<details style="margin-top:12px"><summary>Transport MIDI (optionnel)</summary><p><small>Ces messages affectent les appareils synchronisés en MIDI, indépendamment du canal. Aucun signal d’horloge n’est généré dans cette version.</small></p><div class="actions"><button id="start" class="send" disabled>Start (FA)</button><button id="stop" class="send stop" disabled>Stop (FC)</button></div></details>
+</section>
+<section>
+<h2>3 · Journal MIDI <span id="count" class="tag">0</span></h2>
+<div class="actions"><button id="copy" class="secondary">Copier</button><button id="download" class="secondary">Exporter TXT</button><button id="clear" class="secondary">Effacer</button></div>
+<div class="actions" style="margin-top:12px"><label class="check"><input id="clock" type="checkbox"> Horloge / Active Sensing</label><label class="check"><input id="pause" type="checkbox"> Suspendre le journal</label></div>
+<div id="log" role="region" aria-label="Journal des messages MIDI"></div>
+<p id="feedback" class="muted" role="status"></p>
+<small>RX = reçu · TX = envoyé par le navigateur (pas un accusé de réception) · HEX = octets bruts. 1 000 lignes maximum.</small>
+</section>
+<footer>Prototype de diagnostic uniquement : pas de renvoi automatique MIDI, pas de séquenceur, pas encore de mode hors ligne. Les messages sont traités localement dans le navigateur.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let midi=null, lines=[],renderPending=false;
+for(let i=1;i<=16;i++) $('channel').add(new Option('Canal '+i,String(i)));
+const hex=b=>Array.from(b,v=>v.toString(16).toUpperCase().padStart(2,'0')).join(' ');
+function describe(b){
+ const s=b[0], k=s&240, ch=(s&15)+1;
+ const sys={248:'Clock',250:'Start',251:'Continue',252:'Stop',254:'Active Sensing',255:'Reset',242:'Song Position Pointer'};
+ if(s>=240)return sys[s]||'Système';
+ switch(k){
+ case 128:return 'CH '+ch+' · Note OFF '+b[1]+' v='+b[2];
+ case 144:return 'CH '+ch+' · Note '+(b[2]?'ON':'OFF')+' '+b[1]+' v='+b[2];
+ case 160:return 'CH '+ch+' · Poly Aftertouch '+b[1]+' = '+b[2];
+ case 176:return 'CH '+ch+' · CC '+b[1]+' = '+b[2];
+ case 192:return 'CH '+ch+' · PC '+b[1];
+ case 208:return 'CH '+ch+' · Channel Pressure '+b[1];
+ case 224:return 'CH '+ch+' · Pitch Bend '+((b[1]|(b[2]<<7))-8192);
+ default:return 'Message MIDI';
+ }
+}
+function log(kind,msg,b){
+ if($('pause').checked&&(kind==='RX'||kind==='TX'))return;
+ const t=new Date();const ts=t.toLocaleTimeString('fr-FR',{hour12:false})+'.'+String(t.getMilliseconds()).padStart(3,'0');
+ lines.push({kind,text:ts+' '+kind+' '+msg+(b?' · HEX '+hex(b):'')});
+ if(lines.length>1000)lines.splice(0,lines.length-1000);
+ if(!renderPending){renderPending=true;requestAnimationFrame(renderLog)}
+}
+function renderLog(){
+ renderPending=false;const el=$('log'),frag=document.createDocumentFragment();
+ for(const l of lines){const d=document.createElement('div');d.className=l.kind==='RX'?'rx':l.kind==='TX'?'tx':l.kind==='ERR'?'errline':'';d.textContent=l.text;frag.append(d)}
+ el.replaceChildren(frag);el.scrollTop=el.scrollHeight;$('count').textContent=lines.length;
+}
+function status(text,type=''){ $('status').textContent=text;$('status').className='status '+type; }
+function labelPort(p){return [p.name||'Port MIDI',p.manufacturer].filter(Boolean).join(' — ')}
+function setOptions(el,ports,first,auto){
+ const old=el.value;el.replaceChildren(new Option(first,''));
+ for(const p of ports)el.add(new Option(labelPort(p),p.id));
+ if(ports.some(p=>p.id===old))el.value=old;
+ else if(auto&&ports.length===1)el.value=ports[0].id;
+}
+function refresh(){
+ if(!midi)return;
+ const ins=Array.from(midi.inputs.values()).filter(p=>p.state==='connected');
+ const outs=Array.from(midi.outputs.values()).filter(p=>p.state==='connected');
+ setOptions($('input'),ins,'Toutes les entrées',false);setOptions($('output'),outs,'Choisir une sortie',true);
+ for(const p of midi.inputs.values()){
+  p.onmidimessage=p.state==='connected'?e=>{
+   if($('input').value&&$('input').value!==p.id)return;
+   const b=e.data;if(!b||!b.length)return;
+   if(!$('clock').checked&&(b[0]===248||b[0]===254))return;
+   log('RX',labelPort(p)+' · '+describe(b),b);
+  }:null;
+ }
+ $('ports').textContent='Entrées ('+ins.length+') : '+(ins.map(labelPort).join(' / ')||'aucune')+'\nSorties ('+outs.length+') : '+(outs.map(labelPort).join(' / ')||'aucune');
+ status(ins.length||outs.length?'MIDI autorisé · '+ins.length+' entrée(s), '+outs.length+' sortie(s).':'MIDI autorisé, mais aucun port visible. Vérifie le câble, OTG et la compatibilité de l’instrument.',ins.length||outs.length?'ok':'');
+ updateButtons();
+}
+function updateButtons(){const p=midi?.outputs.get($('output').value);for(const b of document.querySelectorAll('.send'))b.disabled=!p||p.state!=='connected'}
+$('output').addEventListener('change',updateButtons);
+$('connect').addEventListener('click',async()=>{
+ $('connect').disabled=true;
+ try{
+  if(!window.isSecureContext)throw new Error('Une adresse HTTPS ou localhost est nécessaire.');
+  if(!navigator.requestMIDIAccess)throw new Error('Web MIDI indisponible sur ce navigateur. Essaie Chrome Android à jour.');
+  if(!midi){midi=await navigator.requestMIDIAccess({sysex:false});midi.onstatechange=refresh;log('INFO','Accès MIDI autorisé');}
+  refresh();
+ }catch(e){status(e.name+': '+e.message,'err');log('ERR',e.name+': '+e.message)}
+ finally{$('connect').disabled=false}
+});
+function number(id,min=0,max=127){const el=$(id),v=el.valueAsNumber;if(!Number.isInteger(v)||v<min||v>max){el.focus();throw new Error('Valeur invalide : '+id+' ('+min+'–'+max+')')}return v}
+function output(){const p=midi?.outputs.get($('output').value);if(!p||p.state!=='connected')throw new Error('Sélectionne une sortie MIDI connectée.');return p}
+function channel(){return Number($('channel').value)-1}
+function send(p,b){p.send(b);log('TX',labelPort(p)+' · '+describe(b),b)}
+function action(id,fn){$(id).addEventListener('click',()=>{try{fn();$('feedback').textContent=''}catch(e){log('ERR',e.message);$('feedback').textContent=e.message}})}
+action('sendcc',()=>send(output(),[176+channel(),number('cc'),number('ccval')]));
+action('sendpc',()=>send(output(),[192+channel(),number('pc')]));
+action('sendnote',()=>{
+ const p=output(),ch=channel(),n=number('note'),v=number('velocity',1,127),off=[128+ch,n,0];
+ p.send([144+ch,n,v]);log('TX',labelPort(p)+' · '+describe([144+ch,n,v]),[144+ch,n,v]);
+ try{p.send(off,performance.now()+400);log('INFO','Note OFF '+n+' programmée à +400 ms sur '+labelPort(p),off)}
+ catch(e){try{p.send(off)}catch(_){}throw e}
+});
+action('start',()=>send(output(),[250]));action('stop',()=>send(output(),[252]));
+$('clear').onclick=()=>{lines=[];renderLog();$('feedback').textContent='Journal effacé.'};
+const report=()=>['StationMusical V0.1.0',new Date().toISOString(),'Contexte sécurisé : '+window.isSecureContext,'Web MIDI : '+Boolean(navigator.requestMIDIAccess),$('ports').textContent,...lines.map(x=>x.text)].join('\n');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('feedback').textContent='Journal copié.'}catch(e){$('feedback').textContent='Copie indisponible : utilise Exporter TXT.'}};
+$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([report()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='stationmusical-midi-'+Date.now()+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('feedback').textContent='Export demandé.'};
+if(!window.isSecureContext||!navigator.requestMIDIAccess)status('Web MIDI indisponible ici : utiliser Chrome à jour et une URL HTTPS.','err');
+</script></body></html>
