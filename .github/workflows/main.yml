@@ -1,7 +1,7 @@
 name: Lab V0.2 CI
 on:
   push:
-    branches: [dev-v02]
+    branches: [main, dev-v02]
   workflow_dispatch:
 permissions:
   contents: read
