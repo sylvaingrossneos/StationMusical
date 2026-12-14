@@ -1,1 +1,37 @@
-
+name: Lab V0.2 CI
+on:
+  push:
+    branches: [dev-v02]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          for (const file of ['index.html', 'lab-v02.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+            if (!scripts.length) throw new Error('No inline scripts: ' + file);
+            scripts.forEach((s, i) => new vm.Script(s[1], {filename: file + ':' + i}));
+            console.log(file + ': syntax OK');
+          }
+          NODE
+      - name: Package static preview
+        run: |
+          mkdir -p dist
+          cp index.html lab-v02.html LAB-V02.md dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stationmusical-v02
+          path: dist/
+          if-no-files-found: error
