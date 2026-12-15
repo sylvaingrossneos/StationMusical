@@ -1,4 +1,4 @@
-name: Lab V0.2 CI
+name: StationMusical CI
 on:
   push:
     branches: [main, dev-v02]
@@ -18,7 +18,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const vm = require('node:vm');
-          for (const file of ['index.html', 'lab-v02.html']) {
+          for (const file of ['index.html', 'lab-v02.html', 'lab-v03.html']) {
             const html = fs.readFileSync(file, 'utf8');
             const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
             if (!scripts.length) throw new Error('No inline scripts: ' + file);
@@ -26,12 +26,14 @@ jobs:
             console.log(file + ': syntax OK');
           }
           NODE
+      - name: Test V0.3 MIDI routing
+        run: node tests/showroom-v03.cjs
       - name: Package static preview
         run: |
           mkdir -p dist
-          cp index.html lab-v02.html LAB-V02.md dist/
+          cp index.html lab-v02.html lab-v03.html LAB-V02.md dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: stationmusical-v02
+          name: stationmusical-v03
           path: dist/
           if-no-files-found: error

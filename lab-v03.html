@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11151b">
+<title>StationMusical V0.3 — Stonocat</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#11151b;color:#f2f4f6;--muted:#a9b5c3;--line:#343c48;--panel:#1b222c}
+*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:16px;display:grid;gap:14px}h1,h2,p{margin:0}h1{font-size:clamp(1.3rem,4vw,2rem);letter-spacing:-.04em}h2{font-size:1.04rem;letter-spacing:.02em}header,.section-title,.track-title,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:3px 0}.brand{display:grid;gap:3px}.edition{color:#ffb66c;font-size:.74rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase}.panel,details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.stage,.track-list{display:grid;gap:12px}.stage{grid-template-columns:1fr}.track-list{grid-template-columns:1fr 1fr}.panel{display:grid;gap:12px;min-width:0}.track{display:grid;gap:8px;min-width:0}.track-title{font-size:.85rem;font-weight:700;color:var(--muted)}.track-title span:last-child{font-size:.7rem;font-weight:500;min-height:1em}.pads{display:grid;grid-template-columns:1fr 1fr;gap:8px}button,select,input{font:inherit;color:inherit;min-height:42px;border:1px solid #536173;background:#273545;border-radius:9px;padding:8px;min-width:0}button{cursor:pointer;touch-action:manipulation;font-weight:650}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #76d9bd;outline-offset:2px}button.primary{background:#e8a65a;border-color:#ffc880;color:#20170d;padding-inline:16px}.pad{min-height:clamp(76px,15vw,120px);display:grid;place-content:center;justify-items:center;gap:6px;border-radius:12px;font-size:clamp(.65rem,2.4vw,.95rem);box-shadow:inset 0 -4px 0 #0003;transition:background .12s,transform .12s;white-space:nowrap;padding:6px 2px}.pad.start{background:#173d35;border-color:#3e9b7e;color:#a7f5d6}.pad.stop{background:#492b33;border-color:#ab596a;color:#ffc0c7}.pad:not(:disabled):active,.pad.sent{transform:translateY(2px);filter:brightness(1.55)}.symbol{font-size:1.55rem;line-height:1}.status{font-size:.78rem;color:var(--muted);min-height:1.1em;overflow-wrap:anywhere}.status.error{color:#ffb1b8}.badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted);white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:#687585}.badge.ok .dot{background:#6ce4b4;box-shadow:0 0 8px #6ce4b455}.badge.sim .dot{background:#ffbf69}.connections{display:flex;gap:12px;flex-wrap:wrap}.keyboard{height:clamp(123px,24vw,200px);position:relative;display:flex;gap:1px;touch-action:none;user-select:none;-webkit-user-select:none;isolation:isolate}.key{flex:1;position:relative;min-width:0;background:#f2f2ef;border:1px solid #b2b5b4;border-radius:0 0 5px 5px;color:#333d43;display:flex;align-items:end;justify-content:center;padding:0 0 8px;font-size:clamp(8px,2vw,12px);touch-action:none;box-shadow:inset 0 -5px 0 #dce1df}.key.black{position:absolute;top:0;width:4.7%;height:62%;z-index:2;transform:translateX(-50%);background:#151a20;border-color:#080c10;color:#fff;box-shadow:0 3px 4px #0007}.key.active{background:#eab269;color:#20170d;box-shadow:inset 0 -4px 0 #be8847}.keyboard.off{opacity:.45}.voice{font-size:.82rem;min-height:36px;max-width:100%}.quiet{font-size:.75rem;min-height:32px;background:transparent;color:var(--muted);padding:4px 8px}.config{font-size:.85rem;display:grid;gap:12px;padding-top:12px}summary{cursor:pointer;font-size:.86rem;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:grid;gap:5px;color:var(--muted);font-size:.8rem}label input,label select{width:100%}.check{display:flex;align-items:center;gap:8px}.check input{width:22px;min-height:22px;accent-color:#e8a65a}.mapping{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mapping input{min-height:36px}.note{font-size:.77rem;line-height:1.4;color:var(--muted)}a{color:var(--muted)}footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.74rem;color:var(--muted)}
+@media(min-width:850px){.stage{grid-template-columns:minmax(290px, .82fr) minmax(0,1.18fr);align-items:stretch}.track-list{grid-template-columns:1fr}.pad{min-height:85px}.keyboard{height:100%;min-height:190px}.piano{grid-template-rows:auto 1fr auto}}
+@media(max-width:440px){main{padding:10px;gap:10px}.panel,details{padding:10px}.track-list{gap:8px}.pads{gap:5px}.pad{font-size:.65rem}.toolbar{gap:6px}.key{font-size:8px}}
+@media(orientation:landscape) and (max-height:520px){main{padding:8px;gap:8px}.stage{grid-template-columns:minmax(235px,.8fr) minmax(0,1.2fr)}.track-list{grid-template-columns:1fr}.panel{padding:10px;gap:7px}.pad{min-height:54px}.symbol{font-size:1.1rem}.keyboard{height:100%;min-height:125px}.piano{grid-template-rows:auto 1fr auto}.edition{font-size:.65rem}h1{font-size:1.35rem}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><h1>StationMusical</h1><p class="edition">Stonocat · V0.3</p></div><div class="toolbar"><button id="simulate" class="quiet">Simulation</button><button id="connect" class="primary">Connecter MIDI</button></div></header>
+<div class="connections"><span id="rcBadge" class="badge"><span class="dot"></span>RC-600</span><span id="yamBadge" class="badge"><span class="dot"></span>Yamaha</span></div>
+<div class="stage">
+<section class="panel" aria-label="Boss RC-600">
+<div class="section-title"><h2>RC-600 · Looper</h2></div>
+<div class="track-list">
+<div class="track"><div class="track-title"><span>PISTE 1</span><span id="track1" aria-live="polite"></span></div><div class="pads"><button class="pad start" data-action="0"><span class="symbol">▶</span>REC / PLAY</button><button class="pad stop" data-action="1"><span class="symbol">■</span>STOP</button></div></div>
+<div class="track"><div class="track-title"><span>PISTE 2</span><span id="track2" aria-live="polite"></span></div><div class="pads"><button class="pad start" data-action="2"><span class="symbol">▶</span>REC / PLAY</button><button class="pad stop" data-action="3"><span class="symbol">■</span>STOP</button></div></div>
+</div>
+<p id="rcHint" class="note">Connecter la RC-600 pour jouer.</p>
+</section>
+<section class="panel piano" aria-label="Yamaha PSR-E463">
+<div class="section-title"><h2>PSR-E463 · Clavier</h2><select id="voice" class="voice" aria-label="Sonorité Yamaha"><option value="">Son actuel</option><option value="0,112,11">Vibraphone</option><option value="0,0,73">Flûte</option></select></div>
+<div id="keyboard" class="keyboard off" aria-label="Clavier MIDI, deux octaves"></div>
+<div class="toolbar"><span class="note">Do · deux octaves</span><button id="panic" class="quiet">Couper les notes</button></div>
+</section>
+</div>
+<p id="status" class="status" role="status">Brancher le hub USB puis toucher « Connecter MIDI ».</p>
+<details id="settings"><summary>Réglages MIDI</summary><div class="config">
+<div class="grid"><label>Sortie RC-600<select id="rc"><option value="">Non connectée</option></select></label><label>Sortie Yamaha<select id="yam"><option value="">Non connectée</option></select></label><label>Canal RC<input id="rch" type="number" min="1" max="16" value="1"></label><label>Canal Yamaha<input id="ych" type="number" min="1" max="16" value="1"></label></div>
+<div class="mapping"><label>Piste 1 — REC/PLAY (CC)<input id="cc0" type="number" min="0" max="127" value="80"></label><label>Piste 1 — STOP (CC)<input id="cc1" type="number" min="0" max="127" value="81"></label><label>Piste 2 — REC/PLAY (CC)<input id="cc2" type="number" min="0" max="127" value="82"></label><label>Piste 2 — STOP (CC)<input id="cc3" type="number" min="0" max="127" value="83"></label></div>
+<label class="check"><input id="track2ok" type="checkbox">Assign piste 2 configurés sur la RC-600</label>
+<p class="note">Utiliser la mémoire de test avec les Assign REC/PLAY et STOP par piste, mode momentané. CC 80/81 déjà utilisés lors des tests ; CC 82/83 proposés pour la piste 2, à configurer avant activation. Chaque pad envoie 127 puis 0 après 101 ms. Aucun état de piste n'est supposé confirmé.</p>
+</div></details>
+<footer><span>USB MIDI · sans horloge</span><a href="lab-v02.html">Lab V0.2</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const pads=[...document.querySelectorAll(".pad")], fields=["rch","ych","cc0","cc1","cc2","cc3"];
+const storageKey="stationmusical-v03", active=new Map(), busy=new Set();
+let mode="idle", midi=null, connecting=false, preferences={rc:"",yam:""};
+const say=(message,error=false)=>{$("status").textContent=message;$("status").classList.toggle("error",error)};
+function load(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"null");if(!s)return;for(const id of fields)if(Number.isInteger(s[id]))$(id).value=s[id];$("track2ok").checked=s.track2ok===true;preferences={rc:s.rc||"",yam:s.yam||""}}catch{}}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({...preferences,...Object.fromEntries(fields.map(id=>[id,Number($(id).value)])),track2ok:$("track2ok").checked}))}catch{}}
+function integer(id,min,max){const raw=$(id).value,v=Number(raw);if(raw===""||!Number.isInteger(v)||v<min||v>max)throw Error("Réglage MIDI invalide : "+id);return v}
+function port(dev){const id=$(dev).value,p=midi?.outputs.get(id);return p?.state==="connected"?p:null}
+function distinct(){return !$("rc").value||!$("yam").value||$("rc").value!==$("yam").value}
+function available(dev){return !connecting&&(mode==="sim"||(mode==="web"&&distinct()&&!!port(dev)))}
+function render(){
+  const sim=mode==="sim";
+  for(const [dev,name] of [["rc","RC-600"],["yam","Yamaha"]]){
+    const b=$(dev+"Badge");b.className="badge"+(sim?" sim":available(dev)?" ok":"");b.lastChild.textContent=name+(sim?" · simulation":available(dev)?" · connecté":" · non connecté");
+  }
+  pads.forEach((b,i)=>b.disabled=!available("rc")||busy.has(i)||(!sim&&i>=2&&!$("track2ok").checked));
+  $("keyboard").classList.toggle("off",!available("yam"));$("voice").disabled=!available("yam");$("panic").disabled=!available("yam");
+  $("connect").disabled=connecting;$("simulate").disabled=connecting;$("simulate").textContent=sim?"Quitter simulation":"Simulation";
+  $("rcHint").textContent=sim?"Simulation visuelle — aucun envoi MIDI.":!available("rc")?"Sélectionner la sortie RC-600.":!$("track2ok").checked?"Piste 2 : configurer les Assign puis activer dans Réglages.":"REC / PLAY et STOP par piste.";
+}
+function destination(dev){if(!available(dev))throw Error("Sortie "+dev+" indisponible. Vérifier la connexion.");return {mode,port:mode==="web"?port(dev):null,ch:integer(dev==="rc"?"rch":"ych",1,16)-1}}
+function send(d,bytes,time){if(d.mode==="sim")return;if(!d.port||d.port.state!=="connected")throw Error("Port MIDI déconnecté");if(time===undefined)d.port.send(bytes);else d.port.send(bytes,time)}
+function release(pointer){const a=active.get(pointer);if(!a)return;active.delete(pointer);const remaining=[...active.values()].some(x=>x.key===a.key&&x.d.port===a.d.port&&x.d.ch===a.d.ch&&x.d.mode===a.d.mode);a.key.classList.toggle("active",remaining);if(!remaining)try{send(a.d,[128+a.d.ch,a.note,0])}catch(e){say(e.message,true)}}
+function releaseAll(){for(const pointer of [...active.keys()])release(pointer)}
+function populate(){
+  const ports=[...midi.outputs.values()].filter(p=>p.state==="connected");
+  for(const dev of ["rc","yam"]){
+    const sel=$(dev),previous=sel.value||preferences[dev];sel.replaceChildren(new Option("Sélectionner…",""));
+    ports.forEach(p=>sel.add(new Option(p.name||p.id,p.id)));
+    if(ports.some(p=>p.id===previous))sel.value=previous;
+    else{const match=ports.filter(p=>(dev==="rc"?/uno|midisport|rc.?600/i:/digital keyboard|psr|yamaha/i).test(p.name||""));if(match.length===1)sel.value=match[0].id}
+    if(sel.value)preferences[dev]=sel.value;
+  }
+}
+function refresh(){if(mode!=="web")return;populate();for(const [pointer,a] of [...active])if(a.d.port?.state!=="connected"||a.d.port!==port("yam"))release(pointer);render();if(!available("rc")||!available("yam")){$("settings").open=true;say("Sélectionner deux sorties MIDI distinctes.")}else{say("Les deux instruments sont prêts.");save()}}
+function resetLabels(){$("track1").textContent="";$("track2").textContent="";$("voice").value=""}
+function detach(){releaseAll();if(midi)midi.onstatechange=null;midi=null;resetLabels()}
+async function connect(){
+  if(connecting)return;detach();connecting=true;mode="idle";render();
+  try{if(!navigator.requestMIDIAccess)throw Error("Web MIDI indisponible. Utiliser Chrome sous Android ou sur PC via HTTPS.");
+    say("Connexion MIDI…");midi=await navigator.requestMIDIAccess();mode="web";midi.onstatechange=refresh;connecting=false;refresh();
+    if(available("rc")&&available("yam"))$("settings").open=false;
+  }catch(e){mode="idle";say(e.message||"Connexion MIDI refusée.",true)}finally{connecting=false;render()}
+}
+$("connect").onclick=connect;$("simulate").onclick=()=>{detach();mode=mode==="sim"?"idle":"sim";say(mode==="sim"?"Simulation active · aucun instrument piloté.":"Brancher les instruments puis connecter MIDI.");render()};
+for(const dev of ["rc","yam"])$(dev).onchange=()=>{releaseAll();preferences[dev]=$(dev).value;save();render();if(mode==="web")say(distinct()?"Sorties MIDI mises à jour.":"Choisir deux sorties distinctes.",!distinct())};
+for(const id of fields)$(id).onchange=()=>{releaseAll();save()};
+$("track2ok").onchange=()=>{save();render()};
+async function action(i){
+  if(busy.has(i))return;
+  try{
+    if(i>=2&&mode!=="sim"&&!$("track2ok").checked)throw Error("Configurer les Assign de la piste 2.");
+    const d=destination("rc"),cc=integer("cc"+i,0,127);
+    const label=(i%2===0?"REC/PLAY":"STOP"),track=i<2?1:2;
+    busy.add(i);render();
+    // Program both messages on the same captured port; the release survives a UI mode change.
+    send(d,[176+d.ch,cc,127]);send(d,[176+d.ch,cc,0],performance.now()+101);
+    $("track"+track).textContent=label+(d.mode==="sim"?" simulé":" envoyé");
+    pads[i].classList.add("sent");await new Promise(r=>setTimeout(r,140));
+  }catch(e){say(e.message,true)}finally{pads[i].classList.remove("sent");busy.delete(i);render()}
+}
+pads.forEach((b,i)=>b.onclick=()=>action(i));
+function buildKeyboard(){
+  const el=$("keyboard"),white=[0,2,4,5,7,9,11],black=[[1,1],[3,2],[6,4],[8,5],[10,6]],names=["Do","Ré","Mi","Fa","Sol","La","Si"];
+  function key(note,label,pos){
+    const k=document.createElement("div");k.className="key"+(pos===undefined?"":" black");
+    if(pos!==undefined)k.style.left=pos/14*100+"%";k.textContent=label;k.setAttribute("aria-label","Note MIDI "+note);
+    k.onpointerdown=e=>{
+      e.preventDefault();if(active.has(e.pointerId)||!available("yam"))return;
+      try{const d=destination("yam");k.setPointerCapture(e.pointerId);
+        if(![...active.values()].some(x=>x.key===k&&x.d.port===d.port&&x.d.ch===d.ch&&x.d.mode===d.mode))send(d,[144+d.ch,note,90]);
+        active.set(e.pointerId,{d,note,key:k});k.classList.add("active");
+      }catch(err){say(err.message,true)}
+    };
+    for(const ev of ["pointerup","pointercancel","lostpointercapture"])k.addEventListener(ev,e=>release(e.pointerId));
+    el.append(k)
+  }
+  for(let o=0;o<2;o++)white.forEach((n,i)=>key(60+o*12+n,names[i]));
+  for(let o=0;o<2;o++)black.forEach(([n,p])=>key(60+o*12+n,"",p+o*7));
+}
+$("voice").onchange=()=>{try{const value=$("voice").value;if(!value)return;const d=destination("yam"),[msb,lsb,pc]=value.split(",").map(Number);releaseAll();for(const bytes of [[176+d.ch,0,msb],[176+d.ch,32,lsb],[192+d.ch,pc]])send(d,bytes);say((d.mode==="sim"?"Simulation : ":"Sonorité envoyée : ")+$("voice").selectedOptions[0].textContent)}catch(e){say(e.message,true)}};
+$("panic").onclick=()=>{releaseAll();try{const d=destination("yam");send(d,[176+d.ch,123,0]);say("Notes relâchées.")}catch(e){say(e.message,true)}};
+window.addEventListener("blur",releaseAll);window.addEventListener("pagehide",releaseAll);document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseAll()});
+load();buildKeyboard();render();
+</script>
+</body></html>
