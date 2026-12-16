@@ -14,10 +14,24 @@
 .voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;background:#111720;border:1px solid var(--line);border-radius:11px}.voice-choice{min-height:48px;font-size:clamp(.78rem,2.1vw,1rem);padding:5px 3px;border:1px solid transparent;background:transparent;color:var(--muted);white-space:nowrap}.voice-choice.selected{color:#211708;background:#e8a65a;border-color:#ffc880;box-shadow:0 2px 6px #0005}.voice-choice.selected:disabled{opacity:.55}.voice-state{font-size:.76rem;color:#eab269;font-weight:650}.rhythm{display:grid;gap:6px}.rhythm .pad{min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.95rem;background:#45351e;border-color:#b78a45;color:#ffe0a6}.rhythm .pad.running{background:#17634b;color:#b1ffdd;border-color:#5eb692}.rhythm .symbol{font-size:1.2rem}.rhythmState{font-size:.74rem;font-weight:500;color:var(--muted)}
 @media(min-width:850px){.piano{grid-template-rows:auto auto 1fr auto}}
 @media(orientation:landscape) and (max-height:520px){.piano{grid-template-rows:auto auto 1fr auto}.voice-choice{min-height:42px}.rhythm .pad{min-height:44px}.track-list{gap:7px}.panel{gap:6px}.track{gap:4px}.pad{min-height:48px}.keyboard{min-height:110px}}
+.fullscreen{min-height:44px;min-width:44px;font-size:1.55rem;line-height:1;color:#f2f4f6;padding:4px 8px}.fullscreen[aria-pressed="true"]{color:#ffb66c;border-color:#e8a65a}
+@media(orientation:landscape) and (max-height:520px){
+  :fullscreen main{padding:5px 8px;gap:6px}
+  :fullscreen header{padding:0}
+  :fullscreen .panel{padding:7px;gap:5px}
+  :fullscreen .track-list{gap:5px}
+  :fullscreen .track{gap:3px}
+  :fullscreen .pad{min-height:44px;gap:3px}
+  :fullscreen .rhythm{gap:3px}
+  :fullscreen .rhythm .pad{min-height:44px}
+  :fullscreen .keyboard{min-height:100px}
+  :fullscreen .voice-choice{min-height:44px}
+  :fullscreen footer{display:none}
+}
 </style>
 </head>
 <body><main>
-<header><div class="brand"><h1>Station Musicale</h1><p class="edition">Stonocat · V0.3.1</p></div><div class="toolbar"><button id="simulate" class="quiet">Simulation</button><button id="connect" class="primary">Connecter MIDI</button></div></header>
+<header><div class="brand"><h1>Station Musicale</h1><p class="edition">Stonocat · V0.3.1</p></div><div class="toolbar"><button id="fullscreen" class="quiet fullscreen" title="Plein écran" aria-label="Plein écran" aria-pressed="false">⛶</button><button id="simulate" class="quiet">Simulation</button><button id="connect" class="primary">Connecter MIDI</button></div></header>
 <div class="connections"><span id="rcBadge" class="badge"><span class="dot"></span>RC-600</span><span id="yamBadge" class="badge"><span class="dot"></span>Yamaha</span></div>
 <div class="stage">
 <section class="panel" aria-label="Boss RC-600">
@@ -163,6 +177,20 @@ function selectVoice(key){
 voiceButtons.forEach((b,i)=>b.onclick=()=>selectVoice(Object.keys(voices)[i]));
 $("panic").onclick=()=>{releaseAll();try{const d=destination("yam");send(d,[176+d.ch,123,0]);say("Notes relâchées.")}catch(e){say(e.message,true)}};
 window.addEventListener("blur",releaseAll);window.addEventListener("pagehide",releaseAll);document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseAll()});
-load();buildKeyboard();render();
+function renderFullscreen(){
+  const b=$("fullscreen"),full=!!document.fullscreenElement;
+  b.textContent=full?"⤡":"⛶";b.title=full?"Quitter le plein écran":"Plein écran";
+  b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(full));
+  b.disabled=!document.documentElement?.requestFullscreen||document.fullscreenEnabled===false;
+}
+$("fullscreen").onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch(e){say("Plein écran indisponible : "+e.message,true)}
+  finally{renderFullscreen()}
+};
+document.addEventListener("fullscreenchange",renderFullscreen);
+load();buildKeyboard();render();renderFullscreen();
 </script>
 </body></html>

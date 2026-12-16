@@ -15,9 +15,13 @@ const rc={name:"MIDISPORT Uno",id:"rc",state:"connected",sent:[],send(b){this.se
 const yam={name:"Digital Keyboard-1",id:"yam",state:"connected",sent:[],send(b){this.sent.push(Array.from(b))}};
 const midi={outputs:new Map([["rc",rc],["yam",yam]])};
 const ctx={document:{getElementById:get,querySelectorAll:s=>s===".pad"?pads:voiceButtons,createElement:()=>new E(),addEventListener(){}},window:{addEventListener(){}},navigator:{requestMIDIAccess:async()=>midi},localStorage:{getItem(){return null},setItem(){}},Option:class{constructor(textContent,value){this.textContent=textContent;this.value=value}},performance:{now:()=>0},setTimeout:f=>f(),console};
+ctx.document.fullscreenEnabled=true;
+ctx.document.documentElement={async requestFullscreen(){ctx.document.fullscreenElement=this}};
+ctx.document.exitFullscreen=async()=>{ctx.document.fullscreenElement=null};
 vm.runInNewContext(code,ctx);
 (async()=>{
 assert(pads.every(p=>p.disabled));
+assert.equal(get("fullscreen").textContent,"⛶");await get("fullscreen").onclick();assert.equal(get("fullscreen").title,"Quitter le plein écran");await get("fullscreen").onclick();assert.equal(get("fullscreen").title,"Plein écran");
 get("simulate").onclick();
 await pads[2].onclick();await pads[4].onclick();assert.equal(rc.sent.length,0);assert.equal(get("rhythmState").textContent,"ON simulé");await pads[4].onclick();assert.equal(get("rhythmState").textContent,"OFF simulé");
 await get("connect").onclick();
